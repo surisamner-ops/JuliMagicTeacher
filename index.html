@@ -1,0 +1,844 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Juliya Magic Teacher ✨</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Lobster+Two:wght@700&family=Quicksand:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-dark: #0c0b1a;
+      --bg-darker: #080712;
+      --accent-gold: #ffcc00;
+      --accent-pink: #ff6ec7;
+      --accent-blue: #4da0ff;
+      --text-light: #ffffff;
+      --card-bg: rgba(20, 18, 40, 0.7);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: var(--bg-darker) !important;
+      color: var(--text-light);
+      font-family: 'Quicksand', sans-serif;
+      line-height: 1.6;
+      overflow-x: hidden;
+      position: relative;
+      min-height: 100vh;
+      color-scheme: dark;
+    }
+
+    body::after {
+      content: '';
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: radial-gradient(circle at 30% 20%, rgba(255, 204, 0, 0.02) 0%, transparent 60%);
+      animation: gentleGlow 10s infinite alternate;
+      pointer-events: none;
+      z-index: -2;
+    }
+
+    @keyframes gentleGlow {
+      0% { opacity: 0.2; }
+      100% { opacity: 0.45; }
+    }
+
+    #stars-container {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 200%;
+      height: 200%;
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    .star {
+      position: absolute;
+      background: white;
+      border-radius: 50%;
+      opacity: 0;
+    }
+
+    @keyframes drift {
+      0% { transform: translate(0, 0); opacity: 0; }
+      10% { opacity: 0.8; }
+      90% { opacity: 0.6; }
+      100% { transform: translate(var(--tx), var(--ty)); opacity: 0; }
+    }
+
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.4; }
+      50% { opacity: 1; }
+    }
+
+    #disney-castle {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      width: 60px;
+      height: 60px;
+      background-image: url('image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="%23ffcc00" d="M12,3L2,9V21H6V15H10V21H14V15H18V21h4V9L12,3M12,5.7L18,9.3V20H14V14H10V20H6V9.3L12,5.7M12,7.5L8,9.9V18H10V12H14V18H16V9.9L12,7.5Z"/></svg>');
+      background-size: contain;
+      background-repeat: no-repeat;
+      opacity: 0.9;
+      z-index: -1;
+      filter: drop-shadow(0 0 8px rgba(255, 204, 0, 0.7));
+      pointer-events: none;
+    }
+
+    .sparkle {
+      position: fixed;
+      width: 6px;
+      height: 6px;
+      background: white;
+      border-radius: 50%;
+      pointer-events: none;
+      opacity: 0;
+      z-index: -1;
+      box-shadow: 0 0 6px 2px rgba(255, 204, 0, 0.9);
+    }
+
+    @keyframes sparkleFloat {
+      0% { transform: translateY(0) translateX(0) rotate(0deg); opacity: 0; }
+      10% { opacity: 1; }
+      90% { opacity: 0.6; }
+      100% { transform: translateY(-100vh) translateX(80px) rotate(360deg); opacity: 0; }
+    }
+
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      background: rgba(12, 11, 26, 0.75);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      z-index: 1000;
+      padding: 0.9rem 1rem;
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 1.2rem;
+      border-bottom: 1px solid rgba(255, 204, 0, 0.15);
+    }
+
+    nav a {
+      color: #ddd;
+      text-decoration: none;
+      font-family: 'Lobster Two', cursive;
+      font-size: 1.15rem;
+      font-weight: 700;
+      transition: all 0.25s ease;
+      padding: 0.45rem 0.8rem;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    nav a:hover,
+    nav a.active {
+      color: var(--accent-gold);
+      background: rgba(255, 204, 0, 0.15);
+      transform: translateY(-2px);
+    }
+
+    header {
+      text-align: center;
+      padding: 5.5rem 1.5rem 2.8rem;
+      background: rgba(8, 7, 18, 0.5);
+      position: relative;
+      backdrop-filter: blur(2px);
+      animation: disneyIntro 2s ease-out 0.3s forwards;
+      opacity: 0;
+    }
+
+    @keyframes disneyIntro {
+      0% {
+        opacity: 0;
+        transform: scale(0.95) translateY(20px);
+      }
+      100% {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+      }
+    }
+
+    h1 {
+      font-family: 'Lobster Two', cursive;
+      font-size: 3.6rem;
+      font-weight: 700;
+      color: var(--accent-gold);
+      text-shadow: 0 0 12px rgba(255, 204, 0, 0.6);
+      margin-bottom: 1rem;
+      letter-spacing: 1px;
+    }
+
+    .subtitle {
+      font-size: 1.25rem;
+      color: #ddd;
+      max-width: 650px;
+      margin: 0 auto 1.6rem;
+      font-family: 'Quicksand', sans-serif;
+    }
+
+    .hero-signup-btn {
+      display: inline-block;
+      margin-top: 0.6rem;
+      padding: 0.95rem 2.4rem;
+      background: linear-gradient(135deg, var(--accent-pink), #ff33a0);
+      color: white;
+      font-family: 'Lobster Two', cursive;
+      font-size: 1.45rem;
+      font-weight: 700;
+      text-decoration: none;
+      border-radius: 50px;
+      box-shadow: 
+        0 0 18px rgba(255, 204, 0, 0.6),
+        0 0 36px rgba(255, 110, 199, 0.4);
+      transition: all 0.35s ease;
+      animation: pulseGlow 2.2s infinite alternate;
+    }
+
+    .hero-signup-btn:hover {
+      transform: translateY(-4px) scale(1.03);
+      box-shadow: 
+        0 0 26px rgba(255, 204, 0, 0.9),
+        0 0 48px rgba(255, 110, 199, 0.65);
+      background: linear-gradient(135deg, #ff6ec7, #ff1aa0);
+    }
+
+    .hero-signup-btn i {
+      margin-right: 10px;
+      font-size: 1.3rem;
+    }
+
+    @keyframes pulseGlow {
+      from {
+        box-shadow: 
+          0 0 16px rgba(255, 204, 0, 0.5),
+          0 0 32px rgba(255, 110, 199, 0.35);
+      }
+      to {
+        box-shadow: 
+          0 0 24px rgba(255, 204, 0, 0.8),
+          0 0 44px rgba(255, 110, 199, 0.55);
+      }
+    }
+
+    main {
+      padding-top: 1rem;
+    }
+
+    section {
+      padding: 3rem 2rem;
+      max-width: 1000px;
+      margin: 0 auto;
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+
+    section.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .card {
+      background: var(--card-bg);
+      border-radius: 18px;
+      padding: 1.6rem;
+      margin-bottom: 1.8rem;
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 204, 0, 0.2);
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.45);
+      transition: transform 0.35s ease, box-shadow 0.35s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 14px 30px rgba(255, 110, 199, 0.35);
+    }
+
+    #about .card {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.8rem;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .about-photo {
+      flex: 1;
+      min-width: 180px;
+      text-align: center;
+    }
+
+    .about-photo img {
+      width: 180px;
+      height: 180px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 4px solid var(--accent-gold);
+      box-shadow: 0 0 22px rgba(255, 204, 0, 0.6);
+    }
+
+    .about-text {
+      flex: 2;
+      min-width: 280px;
+    }
+
+    h2 {
+      font-family: 'Lobster Two', cursive;
+      font-size: 2.3rem;
+      color: var(--accent-pink);
+      margin-bottom: 1.5rem;
+      position: relative;
+      display: inline-block;
+    }
+
+    h2::after {
+      content: '';
+      position: absolute;
+      bottom: -6px;
+      left: 0;
+      width: 65px;
+      height: 4px;
+      background: var(--accent-gold);
+      border-radius: 2px;
+    }
+
+    ul {
+      padding-left: 1.6rem;
+      font-family: 'Quicksand', sans-serif;
+    }
+
+    li {
+      margin-bottom: 0.7rem;
+    }
+
+    .quiz-option {
+      display: block;
+      padding: 0.8rem;
+      margin: 0.5rem 0;
+      background: rgba(255, 255, 255, 0.1);
+      border: 2px solid rgba(255, 204, 0, 0.3);
+      border-radius: 12px;
+      cursor: pointer;
+      transition: all 0.2s;
+      font-size: 1.1rem;
+      text-align: center;
+    }
+
+    .quiz-option:hover {
+      background: rgba(255, 204, 0, 0.15);
+      border-color: var(--accent-gold);
+    }
+
+    .quiz-option.selected {
+      background: rgba(255, 110, 199, 0.25);
+      border-color: var(--accent-pink);
+      color: white;
+    }
+
+    .quiz-controls {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 1.5rem;
+    }
+
+    .quiz-btn {
+      padding: 0.8rem 1.8rem;
+      background: var(--accent-blue);
+      color: white;
+      border: none;
+      border-radius: 50px;
+      font-family: 'Quicksand', sans-serif;
+      font-size: 1.1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    .quiz-btn:hover {
+      background: #3a8de0;
+    }
+
+    .win-message, .lose-message {
+      text-align: center;
+      padding: 1.5rem;
+      border-radius: 16px;
+      margin-top: 1.5rem;
+      font-size: 1.25rem;
+      font-weight: 600;
+    }
+
+    .win-message {
+      background: rgba(40, 180, 90, 0.2);
+      color: #aaffaa;
+    }
+
+    .lose-message {
+      background: rgba(180, 40, 40, 0.2);
+      color: #ffaaaa;
+    }
+
+    .claim-btn {
+      display: inline-block;
+      margin-top: 1.2rem;
+      padding: 0.7rem 1.8rem;
+      background: linear-gradient(135deg, var(--accent-gold), #ffaa00);
+      color: #000;
+      font-weight: 700;
+      text-decoration: none;
+      border-radius: 50px;
+      font-family: 'Lobster Two', cursive;
+    }
+
+    .video-wrapper {
+      position: relative;
+      width: 100%;
+      height: 0;
+      padding-bottom: 56.25%;
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.5);
+    }
+
+    .video-wrapper iframe {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      border: none;
+    }
+
+    .contact-info {
+      display: flex;
+      flex-direction: column;
+      gap: 1.1rem;
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: center;
+      gap: 0.9rem;
+      font-size: 1.15rem;
+      font-family: 'Quicksand', sans-serif;
+    }
+
+    .contact-item i {
+      color: var(--accent-blue);
+      font-size: 1.35rem;
+    }
+
+    .signup-btn {
+      display: block;
+      margin: 1.8rem auto 0;
+      padding: 0.9rem 2.2rem;
+      background: linear-gradient(135deg, var(--accent-pink), #ff4da6);
+      color: white;
+      font-family: 'Quicksand', sans-serif;
+      font-size: 1.2rem;
+      font-weight: 600;
+      border: none;
+      border-radius: 50px;
+      text-decoration: none;
+      text-align: center;
+      box-shadow: 0 6px 20px rgba(255, 110, 199, 0.5);
+      transition: all 0.3s ease;
+      max-width: fit-content;
+    }
+
+    .signup-btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 25px rgba(255, 110, 199, 0.7);
+      background: linear-gradient(135deg, #ff6ec7, #ff33a0);
+    }
+
+    .signup-btn i {
+      margin-right: 8px;
+    }
+
+    footer {
+      text-align: center;
+      padding: 2.2rem;
+      color: #999;
+      font-size: 0.95rem;
+      font-family: 'Quicksand', sans-serif;
+    }
+
+    @media (max-width: 768px) {
+      #about .card { flex-direction: column; text-align: center; }
+      .about-text { min-width: 100%; }
+      h1 { font-size: 2.6rem; }
+      h2 { font-size: 1.9rem; }
+      .subtitle { font-size: 1.15rem; }
+      nav a { font-size: 1rem; gap: 0.3rem; }
+      .hero-signup-btn { font-size: 1.25rem; padding: 0.8rem 1.8rem; }
+    }
+
+    @media (max-width: 600px) {
+      h1 { font-size: 2.3rem; }
+      h2 { font-size: 1.7rem; }
+      .subtitle { font-size: 1.05rem; }
+      nav { gap: 0.7rem; padding: 0.7rem 0.8rem; }
+      nav a { font-size: 0.95rem; padding: 0.35rem 0.6rem; }
+      .hero-signup-btn { font-size: 1.15rem; padding: 0.75rem 1.6rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <div id="stars-container"></div>
+  <div id="sparkles-container"></div>
+  <div id="disney-castle"></div>
+
+  <!-- Навбар с "Видео уроков" -->
+  <nav>
+    <a href="#about"><i class="fas fa-user"></i> Обо мне</a>
+    <a href="#education"><i class="fas fa-graduation-cap"></i> Образование</a>
+    <a href="#why"><i class="fas fa-wand-magic-sparkles"></i> Почему я?</a>
+    <a href="#videos"><i class="fas fa-video"></i> Видео уроков</a>
+    <a href="#quiz"><i class="fas fa-gift"></i> Выиграй приз</a>
+    <a href="#testimonials"><i class="fas fa-comments"></i> Отзывы</a>
+    <a href="#prices"><i class="fas fa-tag"></i> Цены</a>
+    <a href="#contacts"><i class="fas fa-paper-plane"></i> Контакты</a>
+  </nav>
+
+  <header>
+    <h1>Juliya Magic Teacher</h1>
+    <p class="subtitle">✨ Английский с волшебством, играми и добротой! ✨</p>
+    <a href="https://t.me/+79160601011" class="hero-signup-btn">
+      <i class="fab fa-telegram"></i> Записаться на урок
+    </a>
+  </header>
+
+  <main>
+    <section id="about">
+      <h2>Обо мне</h2>
+      <div class="card">
+        <div class="about-photo">
+          <img src="https://i.postimg.cc/5yH1DyW2/IMG-1971.jpg" alt="Juliya Magic Teacher">
+        </div>
+        <div class="about-text">
+          <p>Привет! Я — Juliya, сертифицированный репетитор английского языка с многолетним опытом работы со школьниками. Я верю, что обучение должно быть живым, творческим и полным радости. Мои уроки — это не просто грамматика и слова, а увлекательные приключения, игры и открытия!</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="education">
+      <h2>Образование</h2>
+      <div class="card">
+        <ul>
+          <li>Бакалавр лингвистики, МГЛУ</li>
+          <li>Опыт преподавания — более 7 лет</li>
+          <li>Специализация: подготовка к ОГЭ/ЕГЭ, разговорный английский B1–B2</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="why">
+      <h2>Почему я?</h2>
+      <div class="card">
+        <ul>
+          <li>✅ Индивидуальный подход к каждому ученику</li>
+          <li>✅ Игровые и интерактивные методики</li>
+          <li>✅ Ненавязчивая, поддерживающая атмосфера без страха ошибок</li>
+          <li>✅ Уроки, в которые хочется возвращаться!</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="videos">
+  <h2>🎥 Видео уроков</h2>
+  <div class="card">
+    <div class="video-wrapper">
+      <iframe
+        src="https://drive.google.com/file/d/1nms-FOqtzksQotCMs0hFqltFtk7j2sPh/view?usp=sharing"
+        title="Видеоурок от Juliya Magic Teacher"
+        allow="autoplay; encrypted-media"
+        allowfullscreen
+        loading="lazy"
+      ></iframe>
+    </div>
+    <p style="margin-top: 1rem; text-align: center; color: #ccc; font-size: 0.95rem;">
+      Посмотрите фрагмент одного из моих интерактивных уроков!
+    </p>
+  </div>
+</section>
+
+    <section id="quiz">
+      <h2>🎁 Выиграй приз!</h2>
+      <div class="card">
+        <p id="quiz-instruction">Ответь на 5 вопросов про Рождество! Нужно угадать хотя бы 3. Удачи! 🎅</p>
+        <div id="quiz-question" style="margin: 1.5rem 0; font-size: 1.3rem; min-height: 2rem;"></div>
+        <div id="quiz-options" style="margin: 1rem 0;"></div>
+        <div class="quiz-controls">
+          <button id="prev-btn" class="quiz-btn" disabled>← Назад</button>
+          <button id="next-btn" class="quiz-btn">Далее →</button>
+        </div>
+        <div id="quiz-result"></div>
+      </div>
+    </section>
+
+    <section id="testimonials">
+      <h2>Отзывы</h2>
+      <div class="card">
+        <p>«С Джулией английский стал моим любимым предметом! Она объясняет всё понятно и весело.» — Алина, 10 класс</p>
+        <p style="margin-top: 1.1rem;">«Ребёнок ждёт уроков, как праздника. Это ли не успех? Спасибо, Juliya!» — Марина, мама ученика</p>
+      </div>
+    </section>
+
+    <section id="prices">
+      <h2>Форматы и цены</h2>
+      <div class="card">
+        <ul>
+          <li><strong>Индивидуальный урок (60 мин):</strong> 1100 ₽</li>
+          <li><strong>Пробный урок:</strong> БЕСПЛАТНО!</li>
+          <li><strong>Абонемент (8 уроков):</strong> 8000 ₽ (экономия 800 ₽)</li>
+          <li><strong>Групповые мини-занятия (3–4 чел):</strong> 800 ₽/урок</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="contacts">
+      <h2>Контакты</h2>
+      <div class="card">
+        <div class="contact-info">
+          <div class="contact-item">
+            <i class="fab fa-telegram"></i>
+            <a href="https://t.me/+79160601011" style="color: var(--text-light); text-decoration: none;">+7 916 060-10-11</a>
+          </div>
+          <div class="contact-item">
+            <i class="fas fa-envelope"></i>
+            <span>suri_samner@mail.ru</span>
+          </div>
+        </div>
+        <p style="margin-top: 1.3rem; font-size: 0.97rem; color: #bbb; text-align: center;">
+          Запишитесь на <strong>бесплатный пробный урок</strong> прямо сейчас через Telegram!
+        </p>
+        <a href="https://t.me/+79160601011" class="signup-btn">
+          <i class="fab fa-telegram"></i> Записаться на урок
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    &copy; 2025 Juliya Magic Teacher. Все права защищены. ✨
+  </footer>
+
+  <script>
+    // ========== ЗВЁЗДЫ ==========
+    const container = document.getElementById('stars-container');
+    const isMobile = window.innerWidth < 768;
+    const starCount = isMobile ? 200 : 250;
+    for (let i = 0; i < starCount; i++) {
+      const star = document.createElement('div');
+      star.classList.add('star');
+      const x = Math.random() * 200;
+      const y = Math.random() * 200;
+      star.style.left = `${x}%`;
+      star.style.top = `${y}%`;
+      const size = isMobile ? (1.2 + Math.random() * 2.8) : (0.8 + Math.random() * 2.4);
+      star.style.width = `${size}px`;
+      star.style.height = `${size}px`;
+      const tx = (Math.random() - 0.5) * 140;
+      const ty = (Math.random() - 0.5) * 80;
+      star.style.setProperty('--tx', `${tx}vw`);
+      star.style.setProperty('--ty', `${ty}vh`);
+      const duration = isMobile ? (5 + Math.random() * 7) : (10 + Math.random() * 14);
+      star.style.animation = `drift ${duration}s infinite, twinkle ${2 + Math.random() * 3}s infinite`;
+      container.appendChild(star);
+    }
+
+    // ========== ВОЛШЕБНАЯ ПЫЛЬ ==========
+    function createSparkles() {
+      const container = document.getElementById('sparkles-container');
+      setInterval(() => {
+        const sparkle = document.createElement('div');
+        sparkle.className = 'sparkle';
+        sparkle.style.left = Math.random() * 100 + 'vw';
+        sparkle.style.bottom = '-10px';
+        sparkle.style.animation = `sparkleFloat ${8 + Math.random() * 12}s linear forwards`;
+        sparkle.style.width = (4 + Math.random() * 6) + 'px';
+        sparkle.style.height = sparkle.style.width;
+        container.appendChild(sparkle);
+        setTimeout(() => sparkle.remove(), 20000);
+      }, 600);
+    }
+    if (!isMobile || Math.random() > 0.3) createSparkles();
+
+    // ========== НАВБАР, АНИМАЦИИ, КВИЗ ==========
+    document.querySelectorAll('nav a').forEach(link => {
+      link.addEventListener('click', function(e) {
+        e.preventDefault();
+        const targetId = this.getAttribute('href');
+        const target = document.querySelector(targetId);
+        if (target) {
+          window.scrollTo({
+            top: target.offsetTop - 80,
+            behavior: 'smooth'
+          });
+        }
+      });
+    });
+
+    const sections = document.querySelectorAll('section');
+    const navLinks = document.querySelectorAll('nav a');
+    const highlightActiveSection = () => {
+      let currentSectionId = '';
+      sections.forEach(section => {
+        const sectionTop = section.offsetTop - 100;
+        const sectionHeight = section.clientHeight;
+        if (window.scrollY >= sectionTop && window.scrollY < sectionTop + sectionHeight) {
+          currentSectionId = '#' + section.getAttribute('id');
+        }
+      });
+      navLinks.forEach(link => {
+        link.classList.remove('active');
+        if (link.getAttribute('href') === currentSectionId) {
+          link.classList.add('active');
+        }
+      });
+    };
+    window.addEventListener('scroll', highlightActiveSection);
+    highlightActiveSection();
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) entry.target.classList.add('visible');
+      });
+    }, { threshold: 0.15 });
+    sections.forEach(section => observer.observe(section));
+
+    // ========== КВИЗ ==========
+    const quizData = [
+      { question: "What is the name of the red-nosed reindeer?", options: ["Rudolph", "Dasher", "Blitzen", "Comet", "Vixen"], correct: "Rudolph" },
+      { question: "What color is Santa's suit?", options: ["Red", "Blue", "Green", "Yellow", "Black"], correct: "Red" },
+      { question: "What do children get in their stockings?", options: ["Presents", "Homework", "Vegetables", "Water", "Shoes"], correct: "Presents" },
+      { question: "What do people say on Christmas?", options: ["Merry Christmas!", "Happy Birthday!", "Good morning!", "See you!", "I love math!"], correct: "Merry Christmas!" },
+      { question: "What do you decorate at Christmas?", options: ["A Christmas tree", "A car", "A fridge", "A door", "A laptop"], correct: "A Christmas tree" }
+    ];
+
+    const prizes = [
+      "🎁 Скидка на первый месяц 10%",
+      "🎓 Бесплатный урок",
+      "📚 Полезная ПДФка",
+      "💰 Скидка на курс 10%",
+      "🚗 ААААААВТОМОБИЛЬ! (Шутка... или нет? 😏)"
+    ];
+
+    const questionEl = document.getElementById('quiz-question');
+    const optionsEl = document.getElementById('quiz-options');
+    const prevBtn = document.getElementById('prev-btn');
+    const nextBtn = document.getElementById('next-btn');
+    const resultEl = document.getElementById('quiz-result');
+    const instructionEl = document.getElementById('quiz-instruction');
+
+    let currentQuestion = 0;
+    let userAnswers = new Array(quizData.length).fill(null);
+
+    const shuffledQuiz = quizData.map(q => {
+      const shuffled = [...q.options].sort(() => Math.random() - 0.5);
+      return { ...q, options: shuffled };
+    });
+
+    function showQuestion(index) {
+      const q = shuffledQuiz[index];
+      questionEl.textContent = `${index + 1}. ${q.question}`;
+      optionsEl.innerHTML = '';
+      q.options.forEach(opt => {
+        const option = document.createElement('div');
+        option.className = 'quiz-option';
+        option.textContent = opt;
+        if (userAnswers[index] === opt) {
+          option.classList.add('selected');
+        }
+        option.onclick = () => {
+          userAnswers[index] = opt;
+          showQuestion(index);
+        };
+        optionsEl.appendChild(option);
+      });
+      prevBtn.disabled = (index === 0);
+      nextBtn.textContent = (index === quizData.length - 1) ? 'Завершить' : 'Далее →';
+    }
+
+    function showResults() {
+      let score = 0;
+      for (let i = 0; i < quizData.length; i++) {
+        if (userAnswers[i] === quizData[i].correct) score++;
+      }
+      localStorage.setItem('quizUsed', 'true');
+      let message;
+      if (score >= 3) {
+        const prize = prizes[Math.floor(Math.random() * prizes.length)];
+        message = `
+          <div class="win-message">
+            🎉 Поздравляем! Вы угадали ${score} из 5!<br>
+            🎁 Ваш приз: <strong>${prize}</strong>
+          </div>
+          <a href="https://t.me/+79160601011" class="claim-btn">✨ Забрать приз в Telegram</a>
+        `;
+      } else {
+        message = `
+          <div class="lose-message">
+            😢 Вы ответили правильно только на ${score} из 5.<br>
+            Но не расстраивайтесь! Запишитесь на урок — и мы всё повторим вместе! 🧚‍♀️
+          </div>
+          <a href="https://t.me/+79160601011" class="claim-btn">💬 Начать обучение</a>
+        `;
+      }
+      instructionEl.style.display = 'none';
+      questionEl.style.display = 'none';
+      optionsEl.style.display = 'none';
+      document.querySelector('.quiz-controls').style.display = 'none';
+      resultEl.innerHTML = message;
+    }
+
+    nextBtn.addEventListener('click', () => {
+      if (currentQuestion < quizData.length - 1) {
+        currentQuestion++;
+        showQuestion(currentQuestion);
+      } else {
+        if (userAnswers.some(a => a === null)) {
+          alert('Пожалуйста, ответьте на все вопросы!');
+          return;
+        }
+        showResults();
+      }
+    });
+
+    prevBtn.addEventListener('click', () => {
+      if (currentQuestion > 0) {
+        currentQuestion--;
+        showQuestion(currentQuestion);
+      }
+    });
+
+    if (localStorage.getItem('quizUsed') === 'true') {
+      instructionEl.textContent = 'Вы уже прошли квиз! Спасибо за участие! 💖';
+      instructionEl.style.fontWeight = 'bold';
+      optionsEl.style.display = 'none';
+      questionEl.style.display = 'none';
+      document.querySelector('.quiz-controls').style.display = 'none';
+    } else {
+      showQuestion(0);
+    }
+  </script>
+
+</body>
+</html>
